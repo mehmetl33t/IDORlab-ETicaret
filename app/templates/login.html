@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Üye Girişi — TeknoSepet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='1') }}">
+</head>
+<body>
+  <div class="promo-strip">TeknoCüzdan ile yapılan alışverişlerde aynı gün ücretsiz kargo ve resmi e-Arşiv fatura güvencesi</div>
+
+  <header class="store-header">
+    <div class="store-header-inner">
+      <div class="logo-mark">
+        <div class="logo-box">TS</div>
+        <div class="logo-text">Tekno<span>Sepet</span></div>
+      </div>
+      <div style="font-size: 12.5px; color: var(--ink-sec);">Müşteri Hizmetleri: 0850 222 0 877</div>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <h1>Üye Girişi</h1>
+    <p class="auth-sub">Siparişlerinizi görüntülemek ve TeknoCüzdan bakiyenizi kullanmak için giriş yapın.</p>
+
+    <div id="login-err" class="msg-box msg-err hidden" role="alert"></div>
+
+    <form id="login-form" novalidate>
+      <div class="f-row">
+        <label for="email">E-Posta Adresi</label>
+        <input id="email" type="email" class="t-input" placeholder="ornek@mail.com" required>
+      </div>
+      <div class="f-row">
+        <label for="password">Şifre</label>
+        <input id="password" type="password" class="t-input" placeholder="Şifreniz" required>
+      </div>
+      <button type="submit" id="login-btn" class="btn-orange" style="width: 100%;">Giriş Yap</button>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/login.js', v='1') }}"></script>
+  <script src="{{ url_for('static', filename='js/task-widget.js', v='1') }}"></script>
+</body>
+</html>

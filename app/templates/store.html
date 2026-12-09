@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeknoSepet — Elektronik ve Dijital Mağaza</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='1') }}">
+</head>
+<body
+  data-solved="{{ '1' if customer.macbook_purchased else '0' }}"
+  data-code="{{ customer.completion_code }}"
+>
+  <div class="promo-strip">Kurumsal ve bireysel tüm siparişlerde GİB onaylı e-Arşiv Fatura anında hesabınızda</div>
+
+  <header class="store-header">
+    <div class="store-header-inner">
+      <div class="logo-mark">
+        <div class="logo-box">TS</div>
+        <div class="logo-text">Tekno<span>Sepet</span></div>
+      </div>
+
+      <nav class="header-nav" aria-label="Mağaza Menüsü">
+        <button type="button" class="nav-tab active" data-tab="catalog">Mağaza Ürünleri</button>
+        <button type="button" class="nav-tab" data-tab="orders">Siparişlerim</button>
+        <button type="button" class="nav-tab" data-tab="wallet">Hediye Çeki Yükle</button>
+        <button type="button" id="top-wallet-btn" class="wallet-pill tabular">
+          TeknoCüzdan: <span id="balance-label">{{ "{:,.2f}".format(customer.wallet_balance) }}</span> TL
+        </button>
+        <span style="font-size: 13px; color: var(--ink-sec);">{{ customer.full_name }}</span>
+        <a href="{{ url_for('logout') }}" class="logout-a">Çıkış</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="global-msg" class="msg-box {{ 'msg-ok' if customer.macbook_purchased else 'hidden' }}" role="status">
+      {% if customer.macbook_purchased %}
+        <strong>MacBook Pro Siparişiniz Onaylandı!</strong> Görev Tamamlama Kodunuz: <code class="mono">{{ customer.completion_code }}</code>
+      {% endif %}
+    </div>
+
+    <!-- SEKME 1: ÜRÜN KATALOĞU -->
+    <section id="tab-catalog">
+      <div id="products-grid" class="product-list"></div>
+    </section>
+
+    <!-- SEKME 2: SİPARİŞLERİM -->
+    <section id="tab-orders" class="hidden">
+      <div class="panel-box">
+        <h2>Geçmiş Siparişlerim ve Faturalarım</h2>
+        <div style="overflow-x: auto;">
+          <table class="s-table">
+            <thead>
+              <tr>
+                <th>Sipariş No</th>
+                <th>Ürün</th>
+                <th>Tarih</th>
+                <th>Tutar</th>
+                <th>Durum</th>
+                <th>Resmi Fatura</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 3: CÜZDAN & HEDİYE ÇEKİ -->
+    <section id="tab-wallet" class="hidden">
+      <div class="panel-box" style="max-width: 540px;">
+        <h2>TeknoCüzdan Hediye Çeki / Dijital Kod Yükleme</h2>
+        <p style="color: var(--ink-sec); font-size: 13.5px; margin-top: 0;">
+          Satın aldığınız kurumsal veya bireysel dijital hediye çeklerine ait PIN kodunu girerek bakiyenizi anında yükleyebilirsiniz.
+        </p>
+        <form id="redeem-form">
+          <div class="f-row">
+            <label for="voucher-input">Dijital Hediye Çeki Kodu</label>
+            <input id="voucher-input" type="text" class="t-input mono" placeholder="TS-GIFT-75K-XXXX-XXXX" required>
+          </div>
+          <button type="submit" class="btn-orange">Bakiyeme Yükle</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: DOĞRULANMIŞ MÜŞTERİ YORUMLARI -->
+  <div id="reviews-modal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span id="rev-modal-title">Müşteri Değerlendirmeleri</span>
+        <button type="button" id="rev-close-btn" class="modal-x" aria-label="Kapat">&times;</button>
+      </div>
+      <div id="rev-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/store.js', v='1') }}"></script>
+  <script src="{{ url_for('static', filename='js/task-widget.js', v='1') }}"></script>
+</body>
+</html>

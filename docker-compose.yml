@@ -1,0 +1,12 @@
+services:
+  teknosepet-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: teknosepet-idor-lab
+    ports:
+      - "8081:5000"
+    environment:
+      LAB_FLAG: "TS-SIPARIS-M4PRO-8842"
+      FLASK_SECRET_KEY: "teknosepet-commerce-hmac-secret-2026"
+    restart: unless-stopped
