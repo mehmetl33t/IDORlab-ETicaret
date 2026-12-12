@@ -2,23 +2,23 @@
 
 Siber güvenlik sunumları ve uygulamalı eğitim atölyeleri için hazırlanmış, Docker tabanlı e-ticaret **Bozuk Erişim Kontrolü (Broken Access Control / IDOR)** laboratuvarıdır.
 
-Git kullanmıyorsanız hazır paketi doğrudan [buradan ZIP olarak indirebilirsiniz](https://github.com/mehmetl33t/IDORlab-ETicaret/archive/refs/heads/main.zip).
+Git kullanmıyorsanız hazır paketi doğrudan [buradan ZIP olarak indirebilirsiniz](https://github.com/mehmetl33t/IDORlab-ETicaret/releases/latest/download/IDORlab-ETicaret.zip).
 
 ---
 
 ## Kurulum ve Çalıştırma
 
-Bilgisayarınızda yalnızca **Docker Desktop** kurulu ve açık olması yeterlidir (ekstra Python veya paket kurulumu gerekmez).
+Bilgisayarınızda Python, veritabanı veya ek bir kurulum gerekmez; yalnızca **Docker** yüklü olması yeterlidir. Başlatıcı, Docker kapalıysa otomatik olarak açar, laboratuvarı başlatır ve tarayıcınızı açar.
 
-1. İndirdiğiniz ZIP arşivini bir klasöre çıkartın ve **Docker Desktop**'ı açın.
+1. İndirdiğiniz ZIP arşivini bir klasöre çıkartın.
 2. **Windows:** `baslat_windows.bat` dosyasına çift tıklayın.
-3. **macOS / Linux:** Klasörde terminal açıp şu komutu çalıştırın:
+3. **Linux / macOS:** Klasörde terminal açıp tek komutla başlatın:
 
 ```bash
 ./baslat_mac_linux.sh
 ```
 
-> İsterseniz doğrudan `docker compose up -d --build` komutunu da kullanabilirsiniz.
+> İzin hatası alırsanız `bash baslat_mac_linux.sh` veya doğrudan `docker compose up -d --build` komutunu kullanabilirsiniz.
 
 Hazır olduğunda tarayıcınız otomatik olarak `http://localhost:8081` adresinde açılır. Laboratuvarı durdurmak için:
 
