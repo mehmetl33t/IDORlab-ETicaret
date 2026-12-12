@@ -5,6 +5,7 @@ venv/
 *.db
 *.sqlite3
 .git/
+.github/
 .pytest_cache/
 *.bat
 *.sh
